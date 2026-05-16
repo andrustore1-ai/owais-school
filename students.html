@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>إدارة الطلاب - نظام مدرسة تعليم قيادة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><span data-logo-text>ق</span></div>
+        <div>
+          <div class="brand-name" data-school-name>مدرسة تعليم قيادة</div>
+          <div class="brand-sub">نظام إدارة شامل</div>
+        </div>
+      </div>
+      <div class="side-section-title">القائمة الرئيسية</div>
+      <nav class="nav"><a href="index.html"><span><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>لوحة التحكم</span></a>
+<a href="students.html"><span><svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>إدارة الطلاب</span><span class="badge-count" data-students-count>0</span></a>
+<a href="add-student.html"><span><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg>إضافة طالب</span></a>
+<a href="theory.html"><span><svg class="icon" viewBox="0 0 24 24"><path d="M9.5 2A2.5 2.5 0 0 0 7 4.5v.2A3.5 3.5 0 0 0 5.5 11H5a3 3 0 0 0 0 6h.5A3.5 3.5 0 0 0 12 18.5V4.5A2.5 2.5 0 0 0 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 1 17 4.5v.2A3.5 3.5 0 0 1 18.5 11h.5a3 3 0 0 1 0 6h-.5A3.5 3.5 0 0 1 12 18.5V4.5A2.5 2.5 0 0 1 14.5 2Z"/></svg>النظري</span></a>
+<a href="practical.html"><span><svg class="icon" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18.4 6.6A2 2 0 0 0 16.6 5H7.4a2 2 0 0 0-1.8 1.1L3.5 11.1C2.7 11.3 2 12.1 2 13v3c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 11h14"/></svg>العملي</span></a>
+<a href="finance.html"><span><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>النظام المالي</span></a>
+<a href="expenses.html"><span><svg class="icon" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg>المصروفات</span></a>
+<a href="reports.html"><span><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></svg>التقارير</span></a>
+<a href="settings.html"><span><svg class="icon" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></svg>الإعدادات</span></a>
+<a href="backup.html"><span><svg class="icon" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg>النسخ الاحتياطي</span></a></nav>
+    </aside>
+    <section class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة"><svg class="icon lg" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
+        <div class="page-title">
+          <h1>إدارة الطلاب</h1>
+          <p>بحث، فلترة، عرض، تعديل، طباعة، تعطيل، واستلام الرخصة</p>
+        </div>
+        <div class="quick-search">
+          <input id="quickSearch" placeholder="بحث سريع: اسم الطالب، رقم الهوية، الجوال، رقم الملف">
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" type="button" title="التنبيهات"><svg class="icon" viewBox="0 0 24 24"><path d="M10 21h4"/><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/></svg><span class="dot" data-alert-count>0</span></button>
+          <div class="user-chip"><span class="avatar">م</span><span>مدير النظام</span></div>
+        </div>
+      </header>
+      <main class="content">
+        
+<section class="card">
+  <div class="card-title">
+    <h3>إدارة الطلاب</h3>
+    <div class="actions"><a class="btn primary" href="add-student.html"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg> إضافة طالب</a><button class="btn" onclick="window.print()"><svg class="icon sm" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg> طباعة القائمة</button></div>
+  </div>
+  <div class="filters">
+    <input id="searchBox" placeholder="بحث بالاسم / الهوية / الجوال / رقم الملف">
+    <select id="statusFilter"></select>
+    <select id="educationFilter"></select>
+    <select id="licenseFilter"></select>
+    <button class="btn" id="resetFilters">مسح الفلاتر</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>رقم الملف</th><th>اسم الطالب</th><th>الهوية</th><th>الجوال</th><th>التعليم</th><th>الرخصة</th><th>الحالة</th><th>الدروس</th><th>الرصيد</th><th>الإجراءات</th></tr></thead>
+      <tbody id="studentsTable"></tbody>
+    </table>
+  </div>
+</section>
+
+      </main>
+    </section>
+  </div>
+  <nav class="mobile-bottom"><a href="index.html"><svg class="icon" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg><span>الرئيسية</span></a>
+<a href="students.html"><svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>الطلاب</span></a>
+<a href="add-student.html"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></svg><span>إضافة</span></a>
+<a href="finance.html"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg><span>المالية</span></a>
+<a href="reports.html"><svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/></svg><span>التقارير</span></a></nav>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  App.fillSelect(App.qs("#statusFilter"), Store.constants.STATUS, "", "كل الحالات");
+  App.fillSelect(App.qs("#educationFilter"), Store.constants.EDUCATION_TYPES, "", "كل أنواع التعليم");
+  App.fillSelect(App.qs("#licenseFilter"), Store.constants.LICENSE_TYPES, "", "كل الرخص");
+  App.qs("#searchBox").value = App.params().get("q") || "";
+  ["#searchBox","#statusFilter","#educationFilter","#licenseFilter"].forEach(sel=>App.qs(sel).addEventListener("input", renderPage));
+  App.qs("#resetFilters").addEventListener("click",()=>{ App.qs("#searchBox").value=""; App.qs("#statusFilter").value=""; App.qs("#educationFilter").value=""; App.qs("#licenseFilter").value=""; renderPage(); });
+  window.renderPage = renderPage; renderPage();
+});
+function renderPage(){
+  const q = App.qs("#searchBox").value.trim().toLowerCase();
+  const st = App.qs("#statusFilter").value, ed = App.qs("#educationFilter").value, lic = App.qs("#licenseFilter").value;
+  let rows = Store.students().filter(s=>{
+    const hay = [s.fullName,s.nationalId,s.phone,s.fileNo].join(" ").toLowerCase();
+    return (!q || hay.includes(q)) && (!st || s.status===st) && (!ed || s.educationType===ed) && (!lic || s.licenseType===lic);
+  });
+  App.qs("#studentsTable").innerHTML = rows.map(s=>{
+    const sum = Store.financeSummary(s.id);
+    const done = Store.lessonCount(s.id);
+    return `<tr>
+      <td>${App.esc(s.fileNo)}</td>
+      <td><strong>${App.esc(s.fullName)}</strong><br><span class="muted">${App.esc(s.city||"")}</span></td>
+      <td>${App.esc(s.nationalId)}</td><td>${App.esc(s.phone)}</td>
+      <td>${App.esc(s.educationType)}</td><td>${App.esc(s.licenseType)}</td>
+      <td>${App.statusBadge(s.status)}</td><td>${done} / ${App.esc(s.agreedLessons||0)}</td><td>${App.money(sum.remaining)}</td>
+      <td><div class="actions">
+        <a class="btn small info" href="student-profile.html?id=${s.id}">${App.icon("eye","sm")} عرض</a>
+        <a class="btn small" href="add-student.html?id=${s.id}">${App.icon("edit","sm")} تعديل</a>
+        <button class="btn small" onclick="App.printApplication('${s.id}')">${App.icon("print","sm")} طباعة</button>
+        <button class="btn small warn" onclick="App.printTransferRequest('${s.id}')">${App.icon("transfer","sm")} طلب انتقال</button>
+        <button class="btn small danger" onclick="App.setStudentStatus('${s.id}','disabled')">${App.icon("ban","sm")} تعطيل</button>
+        <button class="btn small primary" onclick="App.setStudentStatus('${s.id}','license_received')">${App.icon("check","sm")} استلم الرخصة</button>
+      </div></td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="10" class="empty">لا توجد نتائج مطابقة</td></tr>`;
+}
+</script>
+
+</body>
+</html>
