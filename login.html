@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تسجيل الدخول - نظام مدرسة تعليم القيادة</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#00876c">
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap");
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;display:grid;place-items:center;
+      background:radial-gradient(circle at 15% 5%,rgba(0,135,108,.18),transparent 34%),linear-gradient(135deg,#f4f8fb,#eaf7f4);
+      font-family:Cairo,Tahoma,sans-serif;color:#142033;padding:18px;
+    }
+    .login-card{width:min(440px,100%);background:rgba(255,255,255,.94);border:1px solid #dbe7ef;border-radius:30px;padding:26px;box-shadow:0 24px 60px rgba(15,23,42,.12)}
+    .logo{width:68px;height:68px;border-radius:24px;background:linear-gradient(135deg,#00876c,#05a98a);display:grid;place-items:center;color:#fff;margin:auto}
+    h1{text-align:center;margin:16px 0 6px;font-size:24px}
+    p{text-align:center;color:#64748b;margin:0 0 22px;line-height:1.7}
+    label{display:block;font-weight:900;margin-bottom:8px}
+    input{width:100%;height:52px;border:1px solid #dbe7ef;border-radius:18px;padding:0 15px;font-size:18px;text-align:center;letter-spacing:2px;outline:none}
+    input:focus{border-color:#00876c;box-shadow:0 0 0 4px rgba(0,135,108,.12)}
+    button{width:100%;height:52px;border:0;border-radius:18px;background:linear-gradient(135deg,#00876c,#05a98a);color:#fff;font-weight:900;font-size:16px;margin-top:14px;cursor:pointer}
+    .msg{margin-top:12px;text-align:center;color:#e11d48;font-weight:800;min-height:24px}
+    .hint{margin-top:16px;background:#f8fbfd;border:1px solid #dbe7ef;border-radius:18px;padding:12px;color:#64748b;font-size:13px;line-height:1.8;text-align:center}
+    svg{width:34px;height:34px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+</head>
+<body>
+  <main class="login-card">
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+    </div>
+    <h1>تسجيل الدخول</h1>
+    <p>أدخل مفتاح الشركة للدخول إلى نظام مدرسة تعليم القيادة.</p>
+    <form id="loginForm">
+      <label for="companyKey">مفتاح الشركة</label>
+      <input id="companyKey" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••••" required>
+      <button type="submit">دخول النظام</button>
+      <div class="msg" id="msg"></div>
+    </form>
+    
+  </main>
+  <script src="firebase-sync.js"></script>
+  <script src="register-sw.js"></script>
+  <script>
+    const form = document.getElementById("loginForm");
+    const msg = document.getElementById("msg");
+    const params = new URLSearchParams(location.search);
+    const next = params.get("next") || "index.html";
+    form.addEventListener("submit", async (e)=>{
+      e.preventDefault();
+      msg.style.color = "#64748b";
+      msg.textContent = "جاري التحقق...";
+      const entered = document.getElementById("companyKey").value.trim();
+      const valid = await FirebaseSync.getCompanyKey();
+      if(entered === String(valid)){
+        localStorage.setItem("ds_company_auth","1");
+        localStorage.setItem("ds_company_login_at", new Date().toISOString());
+        location.replace(next);
+      }else{
+        msg.style.color = "#e11d48";
+        msg.textContent = "مفتاح الشركة غير صحيح";
+      }
+    });
+  </script>
+</body>
+</html>

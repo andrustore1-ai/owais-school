@@ -1,0 +1,17 @@
+{
+  "name": "نظام مدرسة تعليم القيادة",
+  "short_name": "مدرسة القيادة",
+  "start_url": "./login.html",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f4f8fb",
+  "theme_color": "#00876c",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2300876c'/%3E%3Cpath d='M30 80h68M38 62h52M45 45h38' stroke='white' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "128x128",
+      "type": "image/svg+xml"
+    }
+  ]
+}

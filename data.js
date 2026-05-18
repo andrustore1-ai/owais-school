@@ -9,10 +9,11 @@
     {value:"practical", label:"عملي", cls:"status-practical"},
     {value:"completed", label:"مكتمل", cls:"status-completed"},
     {value:"license_received", label:"استلم الرخصة", cls:"status-license_received"},
+    {value:"transfer_requested", label:"طلب انتقال", cls:"status-transfer"},
     {value:"disabled", label:"معطل", cls:"status-disabled"}
   ];
   const EDUCATION_TYPES = ["شفوي","تحريري"];
-  const LICENSE_TYPES = ["مالكي","تجاري","أوتوماتيك"];
+  const LICENSE_TYPES = ["ملاكي","تجاري","أوتوماتيك"];
   const PAYMENT_METHODS = ["نقداً","حوالة على حساب","شيك"];
   const FINANCIAL_TYPES = ["استحقاق مالي","دفعة مالية للمدرسة","وصل حكومة / دفعة حكومة","خصم مالي","استرداد / إرجاع مبلغ"];
   const EXPENSE_TYPES = ["محروقات","كهرباء","رواتب","رسوم جمعية اصحاب المدارس","ايجار","صيانة مركبة","قرطاسية","اخرى"];
@@ -30,7 +31,8 @@
     mobile:"0590000000",
     currency:"₪",
     logoText:"ق",
-    printFooter:"هذا النموذج صادر إلكترونياً من نظام إدارة مدرسة تعليم قيادة."
+    printFooter:"هذا النموذج صادر إلكترونياً من نظام إدارة مدرسة تعليم قيادة.",
+    companyKey:"78789852"
   };
 
   const DB = {
@@ -40,6 +42,8 @@
     expenses: "ds_expenses_v1",
     theory: "ds_theory_v1",
     lessons: "ds_lessons_v1",
+    vehicles: "ds_vehicles_v1",
+    trainers: "ds_trainers_v1",
     audit: "ds_audit_v1"
   };
 
@@ -80,7 +84,7 @@
       if(!localStorage.getItem(DB.settings)) write(DB.settings, DEFAULT_SETTINGS);
       if(!localStorage.getItem(DB.students)){
         const students = [
-          {id:"S-1001",fileNo:"2026-0001",fullName:"أحمد محمود علي سالم",nationalId:"401234567",phone:"0591112233",birthDate:"2003-05-12",gender:"ذكر",city:"نابلس",district:"رفيديا",educationType:"تحريري",licenseType:"مالكي",agreedLessons:15,agreedAmount:2500,status:"practical",registrationDate:today(),sourceSchool:"",notes:"طالب ملتزم، انتقل للمرحلة العملية."},
+          {id:"S-1001",fileNo:"2026-0001",fullName:"أحمد محمود علي سالم",nationalId:"401234567",phone:"0591112233",birthDate:"2003-05-12",gender:"ذكر",city:"نابلس",district:"رفيديا",educationType:"تحريري",licenseType:"ملاكي",agreedLessons:15,agreedAmount:2500,status:"practical",registrationDate:today(),sourceSchool:"",notes:"طالب ملتزم، انتقل للمرحلة العملية."},
           {id:"S-1002",fileNo:"2026-0002",fullName:"سارة خالد محمد ناصر",nationalId:"402345678",phone:"0592223344",birthDate:"2001-09-03",gender:"أنثى",city:"رام الله",district:"الطيرة",educationType:"شفوي",licenseType:"أوتوماتيك",agreedLessons:20,agreedAmount:3000,status:"theory",registrationDate:today(),sourceSchool:"",notes:"بانتظار الاختبار النظري."},
           {id:"S-1003",fileNo:"2026-0003",fullName:"محمد عادل حسن قاسم",nationalId:"403456789",phone:"0593334455",birthDate:"1999-01-21",gender:"ذكر",city:"الخليل",district:"عين سارة",educationType:"تحريري",licenseType:"تجاري",agreedLessons:18,agreedAmount:3600,status:"incoming",registrationDate:today(),sourceSchool:"مدرسة النور",notes:"قادم من مدرسة أخرى."}
         ];
@@ -106,10 +110,27 @@
           {id:"L-1",studentId:"S-1001",date:today(),time:"10:00",trainer:"المدرب سامر",vehicle:"مركبة 12-345",duration:45,status:"تم",notes:"تحكم جيد بالمقود",createdAt:nowISO()}
         ]);
       }
+      if(!localStorage.getItem(DB.vehicles)){
+        write(DB.vehicles, [
+          {id:"V-1001",plateNo:"12-345",type:"ملاكي",model:"هيونداي i20",active:true,notes:"مركبة تدريب فعالة",createdAt:nowISO()},
+          {id:"V-1002",plateNo:"67-890",type:"أوتوماتيك",model:"كيا بيكانتو",active:true,notes:"مركبة أوتوماتيك",createdAt:nowISO()}
+        ]);
+      }
+      if(!localStorage.getItem(DB.trainers)){
+        write(DB.trainers, [
+          {id:"TR-1001",name:"المدرب سامر",phone:"0590001111",nationalId:"900111222",active:true,notes:"مدرب عملي",createdAt:nowISO()},
+          {id:"TR-1002",name:"المدربة ريم",phone:"0590002222",nationalId:"900222333",active:true,notes:"مدربة عملية",createdAt:nowISO()}
+        ]);
+      }
       if(!localStorage.getItem(DB.audit)) write(DB.audit, []);
+      this.normalizeLegacyData();
     },
     settings(){ return read(DB.settings, DEFAULT_SETTINGS); },
     saveSettings(obj){ write(DB.settings, {...this.settings(), ...obj}); this.audit("تعديل إعدادات المدرسة","schoolSettings","settings"); },
+    normalizeLegacyData(){
+      const students = this.students().map(s => ({...s, licenseType: s.licenseType === "ملاكي" ? "ملاكي" : s.licenseType}));
+      this.saveStudents(students);
+    },
     students(){ return read(DB.students, []); },
     saveStudents(rows){ write(DB.students, rows); },
     student(studentId){ return this.students().find(s => s.id === studentId); },
@@ -230,6 +251,40 @@
     lessonCount(studentId){
       return this.lessonsByStudent(studentId).filter(l => l.status === "تم").length;
     },
+    vehicles(){ return read(DB.vehicles, []); },
+    saveVehicles(rows){ write(DB.vehicles, rows); },
+    upsertVehicle(vehicle){
+      const rows = this.vehicles();
+      const exists = rows.findIndex(v => v.id === vehicle.id);
+      if(exists < 0){
+        vehicle.id = vehicle.id || id("V");
+        vehicle.createdAt = vehicle.createdAt || nowISO();
+        rows.unshift(vehicle);
+        this.audit("إضافة مركبة","vehicles",vehicle.id,vehicle.plateNo || vehicle.model);
+      }else{
+        rows[exists] = {...rows[exists], ...vehicle, updatedAt:nowISO()};
+        this.audit("تعديل مركبة","vehicles",vehicle.id,vehicle.plateNo || vehicle.model);
+      }
+      this.saveVehicles(rows);
+      return vehicle;
+    },
+    trainers(){ return read(DB.trainers, []); },
+    saveTrainers(rows){ write(DB.trainers, rows); },
+    upsertTrainer(trainer){
+      const rows = this.trainers();
+      const exists = rows.findIndex(t => t.id === trainer.id);
+      if(exists < 0){
+        trainer.id = trainer.id || id("TR");
+        trainer.createdAt = trainer.createdAt || nowISO();
+        rows.unshift(trainer);
+        this.audit("إضافة مدرب","trainers",trainer.id,trainer.name);
+      }else{
+        rows[exists] = {...rows[exists], ...trainer, updatedAt:nowISO()};
+        this.audit("تعديل مدرب","trainers",trainer.id,trainer.name);
+      }
+      this.saveTrainers(rows);
+      return trainer;
+    },
     audit(action, entityType, entityId, details){
       const rows = read(DB.audit, []);
       rows.unshift({id:id("A"),action,entityType,entityId,details:details||"",user:"مدير النظام",createdAt:nowISO()});
@@ -251,6 +306,8 @@
       if(obj.expenses) write(DB.expenses, obj.expenses);
       if(obj.theory) write(DB.theory, obj.theory);
       if(obj.lessons) write(DB.lessons, obj.lessons);
+      if(obj.vehicles) write(DB.vehicles, obj.vehicles);
+      if(obj.trainers) write(DB.trainers, obj.trainers);
       if(obj.audit) write(DB.audit, obj.audit);
       this.audit("استرداد نسخة احتياطية","backups","local","تم الاسترداد من ملف JSON");
     },

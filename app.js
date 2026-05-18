@@ -16,6 +16,7 @@
     chart:'<path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="5"/><rect x="12" y="8" width="3" height="9"/><rect x="17" y="5" width="3" height="12"/>',
     settings:'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.09a2 2 0 0 1-1-1.74v-.51a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/>',
     database:'<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>',
+    sync:'<path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M16 8h5V3"/>',
     menu:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
     bell:'<path d="M10 21h4"/><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>',
     print:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/>',
@@ -32,7 +33,8 @@
     flag:'<path d="M4 22V4"/><path d="M4 4h14l-2 5 2 5H4"/>',
     tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8Z"/><circle cx="7" cy="7" r="1"/>',
     scale:'<path d="m16 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1Z"/><path d="m2 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 8h18"/>',
-    home:'<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/>'
+    home:'<path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/>',
+    chevron:'<path d="m6 9 6 6 6-6"/>'
   };
   function icon(name, cls=""){
     return `<svg class="icon ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ICONS.file}</svg>`;
@@ -79,7 +81,144 @@
         const label = typeof r === "object" ? r.label : r;
         return `<option value="${esc(value)}" ${String(selected)===String(value)?"selected":""}>${esc(label)}</option>`;
       }).join("");
+    setTimeout(()=>enhanceSelect(select), 0);
   }
+  function enhanceSelect(select){
+    if(!select || select.dataset.smart === "off") return;
+    if(select.dataset.enhancing === "1") return;
+    select.dataset.enhancing = "1";
+    try{
+      if(select._smartWrapper) select._smartWrapper.remove();
+      select.classList.add("select-native-hidden");
+      const wrapper = document.createElement("div");
+      wrapper.className = "smart-select";
+      select._smartWrapper = wrapper;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "smart-select-btn";
+      const current = select.options[select.selectedIndex];
+      button.innerHTML = `<span>${esc(current ? current.textContent : "اختر")}</span>${icon("chevron","sm")}`;
+      const menu = document.createElement("div");
+      menu.className = "smart-select-menu";
+      menu.innerHTML = `<input class="smart-select-search" type="search" placeholder="بحث داخل القائمة..."><div class="smart-select-options"></div>`;
+      wrapper.appendChild(button);
+      wrapper.appendChild(menu);
+      select.insertAdjacentElement("afterend", wrapper);
+
+      const search = menu.querySelector(".smart-select-search");
+      const optionsBox = menu.querySelector(".smart-select-options");
+
+      function renderOptions(q=""){
+        const query = q.trim().toLowerCase();
+        const opts = [...select.options].filter(opt => !query || opt.textContent.toLowerCase().includes(query) || opt.value.toLowerCase().includes(query));
+        const limited = opts.slice(0, 80);
+        optionsBox.innerHTML = limited.map(opt => `<button type="button" class="smart-option ${opt.selected ? "selected" : ""}" data-value="${esc(opt.value)}">${esc(opt.textContent)}</button>`).join("") +
+          (opts.length > 80 ? `<div class="smart-option-note">تم عرض 80 نتيجة من ${opts.length}، اكتب للبحث بدقة أكثر</div>` : "");
+      }
+
+      function syncLabel(){
+        const selected = select.options[select.selectedIndex];
+        button.querySelector("span").textContent = selected ? selected.textContent : "اختر";
+      }
+
+      button.addEventListener("click", (e)=>{
+        e.stopPropagation();
+        document.querySelectorAll(".smart-select.open").forEach(el => { if(el !== wrapper) el.classList.remove("open"); });
+        wrapper.classList.toggle("open");
+        renderOptions("");
+        setTimeout(()=>search.focus(), 30);
+      });
+      search.addEventListener("input", ()=>renderOptions(search.value));
+      optionsBox.addEventListener("click", e=>{
+        const optBtn = e.target.closest(".smart-option");
+        if(!optBtn) return;
+        select.value = optBtn.dataset.value;
+        select.dispatchEvent(new Event("input", {bubbles:true}));
+        select.dispatchEvent(new Event("change", {bubbles:true}));
+        syncLabel();
+        wrapper.classList.remove("open");
+      });
+      select.addEventListener("change", syncLabel);
+      select.dataset.enhancing = "0";
+    }catch(err){
+      select.dataset.enhancing = "0";
+    }
+  }
+
+  function enhanceSelects(){
+    qsa("select").forEach(enhanceSelect);
+  }
+
+  document.addEventListener("click", e=>{
+    if(!e.target.closest(".smart-select")){
+      document.querySelectorAll(".smart-select.open").forEach(el => el.classList.remove("open"));
+    }
+    if(!e.target.closest(".alerts-panel") && !e.target.closest("#alertBtn")){
+      const panel = qs("#alertsPanel");
+      if(panel) panel.classList.remove("open");
+    }
+  });
+
+  function buildAlerts(){
+    const alerts = [];
+    if(!window.Store) return alerts;
+    Store.students().forEach(s=>{
+      const sum = Store.financeSummary(s.id);
+      if(sum.remaining > 0){
+        alerts.push({title:"رصيد متبقي", body:`${s.fullName} عليه ${money(sum.remaining)}`, href:`student-profile.html?id=${s.id}`, type:"money"});
+      }
+      if(s.status === "theory"){
+        alerts.push({title:"متابعة النظري", body:`${s.fullName} بانتظار موعد أو نتيجة`, href:`theory.html?student=${s.id}`, type:"theory"});
+      }
+      if(s.status === "transfer_requested"){
+        alerts.push({title:"طلب انتقال", body:`${s.fullName} ضمن قائمة طلبات الانتقال`, href:`transfer-requests.html`, type:"transfer"});
+      }
+    });
+    return alerts;
+  }
+
+  function renderAlertsPanel(){
+    let panel = qs("#alertsPanel");
+    if(!panel){
+      panel = document.createElement("div");
+      panel.id = "alertsPanel";
+      panel.className = "alerts-panel";
+      document.body.appendChild(panel);
+    }
+    const rows = buildAlerts();
+    panel.innerHTML = `<div class="alerts-head"><strong>الإشعارات</strong><span>${rows.length}</span></div>` +
+      (rows.length ? rows.slice(0,50).map(a => `<a class="alert-row" href="${a.href}"><b>${esc(a.title)}</b><small>${esc(a.body)}</small></a>`).join("") : `<div class="alert-empty">لا توجد إشعارات حالياً</div>`);
+    qsa("[data-alert-count]").forEach(el => el.textContent = rows.length);
+    return panel;
+  }
+
+  function toggleAlerts(){
+    const panel = renderAlertsPanel();
+    panel.classList.toggle("open");
+  }
+
+  function sendStudentMessage(studentId){
+    const s = Store.student(studentId);
+    if(!s) return toast("لم يتم العثور على الطالب","error");
+    let phone = String(s.phone || "").replace(/\\D/g,"");
+    if(phone.startsWith("0")) phone = "970" + phone.slice(1);
+    if(!phone) return toast("لا يوجد رقم جوال لهذا الطالب","error");
+    const text = encodeURIComponent(`مرحباً ${s.fullName}، معك مدرسة تعليم القيادة بخصوص ملفك رقم ${s.fileNo}.`);
+    window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
+    Store.audit("إرسال رسالة واتساب","students",studentId,s.fullName);
+  }
+
+  function requestTransfer(studentId){
+    const s = Store.student(studentId);
+    if(!s) return toast("لم يتم العثور على الطالب","error");
+    if(confirm("سيتم نقل الطالب إلى قائمة طلبات الانتقال وفتح نموذج الطباعة. هل تريد المتابعة؟")){
+      Store.setStudentStatus(studentId, "transfer_requested", "طلب انتقال إلى مدرسة أخرى");
+      toast("تم نقل الطالب إلى قائمة طلبات الانتقال");
+      if(window.renderPage) window.renderPage();
+      printTransferRequest(studentId);
+    }
+  }
+
   function toast(message, type="success"){
     let stack = qs("#toastStack");
     if(!stack){
@@ -126,23 +265,8 @@
   function printApplication(studentId){
     const s = Store.student(studentId);
     if(!s) return toast("لم يتم العثور على الطالب","error");
-    const body = `
-      <h1>طلب تقديم رخصة</h1>
-      <div class="grid">
-        <div class="box"><strong>رقم الملف:</strong> ${esc(s.fileNo)}</div>
-        <div class="box"><strong>تاريخ التسجيل:</strong> ${esc(date(s.registrationDate))}</div>
-        <div class="box"><strong>اسم الطالب:</strong> ${esc(s.fullName)}</div>
-        <div class="box"><strong>رقم الهوية:</strong> ${esc(s.nationalId)}</div>
-        <div class="box"><strong>الجوال:</strong> ${esc(s.phone)}</div>
-        <div class="box"><strong>تاريخ الميلاد:</strong> ${esc(date(s.birthDate))}</div>
-        <div class="box"><strong>الجنس:</strong> ${esc(s.gender)}</div>
-        <div class="box"><strong>المدينة/القرية:</strong> ${esc(s.city)}</div>
-        <div class="box"><strong>نوع التعليم:</strong> ${esc(s.educationType)}</div>
-        <div class="box"><strong>نوع الرخصة:</strong> ${esc(s.licenseType)}</div>
-      </div>
-      <div class="sign"><div class="line">توقيع الطالب</div><div class="line">توقيع وختم المدرسة</div></div>`;
-    printWindow("طلب تقديم - " + s.fullName, body);
-    Store.audit("طباعة طلب تقديم","students",studentId,s.fullName);
+    window.open("request-print.html?id=" + encodeURIComponent(studentId), "_blank");
+    Store.audit("فتح نموذج طلب الرخصة للطباعة","students",studentId,s.fullName);
   }
   function printTransferRequest(studentId){
     const s = Store.student(studentId);
@@ -195,7 +319,7 @@
       if(href === path) a.classList.add("active");
       if(path === "" && href === "index.html") a.classList.add("active");
     });
-    const menu = qs("#menuToggle"), sidebar = qs("#sidebar"), backdrop = qs("#drawerBackdrop");
+    const menu = qs("#menuToggle"), sidebar = qs("#sidebar"), backdrop = qs("#drawerBackdrop"), sidebarClose = qs("#sidebarClose");
     if(menu && sidebar && backdrop){
       const closeDrawer = ()=>{
         sidebar.classList.remove("open");
@@ -210,6 +334,7 @@
       };
       menu.addEventListener("click", toggle);
       backdrop.addEventListener("click", closeDrawer);
+      if(sidebarClose) sidebarClose.addEventListener("click", closeDrawer);
       qsa(".nav a").forEach(link => link.addEventListener("click", closeDrawer));
     }
     const search = qs("#quickSearch");
@@ -222,7 +347,10 @@
     }
     const alerts = Store.students().filter(s => s.status === "theory" || Store.financeSummary(s.id).remaining > 0).length;
     qsa("[data-alert-count]").forEach(el => el.textContent = alerts);
-    setTimeout(applyTableLabels, 60);
+    const alertBtn = qs("#alertBtn");
+    if(alertBtn) alertBtn.addEventListener("click", (e)=>{ e.stopPropagation(); toggleAlerts(); });
+    renderAlertsPanel();
+    setTimeout(()=>{ applyTableLabels(); enhanceSelects(); }, 60);
     const main = qs(".content");
     if(main && "MutationObserver" in window){
       const observer = new MutationObserver(() => applyTableLabels());
@@ -230,5 +358,5 @@
     }
   }
   document.addEventListener("DOMContentLoaded", initLayout);
-  window.App = {qs,qsa,esc,money,date,datetime,params,statusInfo,statusBadge,studentName,fillSelect,toast,printWindow,printApplication,printTransferRequest,printReceipt,setStudentStatus,icon,applyTableLabels};
+  window.App = {qs,qsa,esc,money,date,datetime,params,statusInfo,statusBadge,studentName,fillSelect,toast,printWindow,printApplication,printTransferRequest,printReceipt,setStudentStatus,icon,applyTableLabels,enhanceSelect,enhanceSelects,toggleAlerts,sendStudentMessage,requestTransfer};
 })();
