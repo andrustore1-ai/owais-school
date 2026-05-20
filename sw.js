@@ -1,4 +1,4 @@
-const CACHE_NAME = "driving-school-flat-cache-v2";
+const CACHE_NAME = "driving-school-flat-cache-sync-v7";
 const ASSETS = [
   "./",
   "./README.txt",

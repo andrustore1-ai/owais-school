@@ -128,7 +128,8 @@
     settings(){ return read(DB.settings, DEFAULT_SETTINGS); },
     saveSettings(obj){ write(DB.settings, {...this.settings(), ...obj}); this.audit("تعديل إعدادات المدرسة","schoolSettings","settings"); },
     normalizeLegacyData(){
-      const students = this.students().map(s => ({...s, licenseType: s.licenseType === "ملاكي" ? "ملاكي" : s.licenseType}));
+      const legacyPrivate = "\u0645\u0627\u0644\u0643\u064a";
+      const students = this.students().map(s => ({...s, licenseType: s.licenseType === legacyPrivate ? "ملاكي" : s.licenseType}));
       this.saveStudents(students);
     },
     students(){ return read(DB.students, []); },

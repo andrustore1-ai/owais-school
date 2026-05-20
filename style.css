@@ -838,3 +838,41 @@ html, body, .main, .content, .card, .table-wrap, table, th, td, input, select, t
   direction:rtl!important;
 }
 
+
+
+/* تثبيت لوحة البرنامج RTL: القائمة دائماً على اليمين */
+html, body, .layout, .main, .content{
+  direction:rtl!important;
+}
+.sidebar{
+  right:0!important;
+  left:auto!important;
+  inset-inline-end:0!important;
+  inset-inline-start:auto!important;
+}
+.main{
+  padding-right:var(--sidebar)!important;
+  padding-left:0!important;
+}
+@media(max-width:820px){
+  .sidebar{
+    right:0!important;
+    left:auto!important;
+    transform:translate3d(100%,0,0)!important;
+  }
+  .sidebar.open{
+    transform:translate3d(0,0,0)!important;
+  }
+  .main{
+    padding-right:0!important;
+    padding-left:0!important;
+  }
+  .nav a,
+  .mobile-bottom a,
+  .topbar,
+  .content,
+  .card{
+    direction:rtl!important;
+  }
+}
+

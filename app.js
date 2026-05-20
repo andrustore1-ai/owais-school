@@ -265,7 +265,7 @@
   function printApplication(studentId){
     const s = Store.student(studentId);
     if(!s) return toast("لم يتم العثور على الطالب","error");
-    window.open("request-print.html?id=" + encodeURIComponent(studentId), "_blank");
+    window.open("request-print.html?id=" + encodeURIComponent(studentId) + "&print=1", "_blank");
     Store.audit("فتح نموذج طلب الرخصة للطباعة","students",studentId,s.fullName);
   }
   function printTransferRequest(studentId){
